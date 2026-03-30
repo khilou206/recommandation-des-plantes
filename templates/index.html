@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Recommender</title>
+  <link href="base.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+      <style>
+		h1 {
+			color: #74B49B;
+			text-align: center;
+		}
+
+    p {
+      color: #5C8984;
+    }
+
+    a {
+      color: #5C8984;
+    }
+
+		.container{
+		font-weight: bold;
+		padding-bottom:10px;
+		border-radius: 15px;
+		}
+	</style>
+  </head>
+  <body>
+    <section id="nav-bar" style="position: stricky; top: 0; z-index: 10;">
+      <nav class="navbar navbar-dark bg-dark navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="{{url_for('home')}}" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;"><h5>Crop Recommendation</h5></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="{{url_for('home')}}" style="float: right; text-align: left;">page d'accueil</a>
+      </li>
+      <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="{{url_for('service')}}" style="float: right; text-align: left;">service</a>
+      </li>
+    <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="#" style="float: right; text-align: left;">à propos de nous</a>
+      </li>
+    <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="{{url_for('login')}}" style="float: right; text-align: left;">connexion</a>
+      </li>
+    </ul>
+  </section>  
+  </div>
+</nav>
+<div class="a" style="background-image: linear-gradient(#74B49B,#74B49B);">
+     
+    <div class="b" style="text-align: center; margin-bottom: 100%;">
+      </br>
+
+      <div class="container my-5 mt-5 bg-light">
+		<h1 class="bottom">Bienvenue {{session.prenom}} {{session.nom}}</h1>
+		<br>
+
+    {% if error_message %}
+        <p>{{ error_message }}</p>
+    {% endif %}
+
+		<form method="POST" action="{{ url_for('upload') }}" class="mt-5" enctype="multipart/form-data">
+			<div class="row" style="margin-left: 30%;">
+				<input type="file" name="file">
+				<input type="submit" class="btn" value="Train & Test" style="background-color: #A7D7C5">
+			</div>
+		</form>
+		<br>
+    <a href="/show">CSV Data Example</a>
+	</div>
+</div>
+	<br>
+    <br>
+    <br>
+</div>
+</body>
+</html>

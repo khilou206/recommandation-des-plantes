@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Data Example</title>
+</head>
+<body>
+	<style>
+		h1 {
+			color: #74B49B;
+			text-align: center;
+		}
+
+        a {
+          color: #245953;
+        }
+
+		.a {
+			text-align: center;
+		}
+		.b {
+			margin-left:28%;
+			margin-right: 28%
+			margin-top: 20px;
+		}
+	</style>
+	<br>
+    <h1>CSV Data Example</h1>
+    <div class="a">
+        <a href="{{ url_for('back') }}">Go Back</a>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div>
+    <table class="b">
+        {% for row in csv_data %}
+            <tr>
+                {% for cell in row %}
+                    <td>{{ cell }}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </table>
+    </div>
+</body>
+</html>

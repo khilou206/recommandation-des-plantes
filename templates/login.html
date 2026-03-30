@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Recommender</title>
+  <link href="base.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+      <script>
+        
+        email.addEventListener('blur',emailverify,true);
+        passwod.addEventListener('blur',passwodverify,true);
+        function validateForm() {
+          if(document.getElementById('email').value == '') {
+            email.style.border= "2px solid red";
+            document.getElementById('emailError').innerHTML = 'Le champ ne peut être vide';
+            return false;
+          }
+          if(document.getElementById('password').value == '') {
+            password.style.border= "2px solid red";
+            document.getElementById('passwordError').innerHTML = 'Le champ ne peut être vide';
+            return false;
+          }
+        }
+        function emailverify(){
+          if(email.value!=''){
+            email.style.border="2px solid #2c3e50;";
+            emailError.innerHTML="";
+            return true;
+          }
+        }
+        function passwodverify(){
+          if(passwod.value!=''){
+            passwod.style.border="2px solid #2c3e50;";
+            passwodError.innerHTML="";
+            return true;
+          }
+        }
+
+
+      </script>
+
+  </head>
+  <body>
+    <section id="nav-bar" style="position: stricky; top: 0; z-index: 10;">
+      <nav class="navbar navbar-dark bg-dark navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="{{url_for('home')}}" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;"><h5>Crop Recommendation</h5></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="{{url_for('home')}}" style="float: right; text-align: left;">page d'accueil</a>
+      </li>
+      <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="{{url_for('service')}}" style="float: right; text-align: left;">service</a>
+      </li>
+    <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="#" style="float: right; text-align: left;">à propos de nous</a>
+      </li>
+    <li class="nav-item" style="list-style: none; margin: 0 20px; cursor: pointer; font-size: 20px;">
+        <a class="nav-link" href="{{url_for('login')}}" style="float: right; text-align: left;">connexion</a>
+      </li>
+    </ul>
+  </section>  
+  </div>
+</nav>
+<div class="a" style="background-image: linear-gradient(#74B49B,#74B49B);">
+     
+    <div class="b" style="background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5));">
+      <br>
+      <br>
+      <br>
+      <br>
+      
+      <section class="form-elegant" style="width: 55%; margin-left: 40%; margin-right: 40%;">
+
+  <!-- Grid row -->
+  <div class="row">
+
+    <!-- Grid column -->
+    <div class="col-md-9 col-lg-7 col-xl-5" style="margin-bottom: 100%;">
+
+      <!--Form without header-->
+      <div class="card">
+
+        <div class="card-body mx-4">
+
+          <!--Header-->
+          <div class="text-center">
+            <h3 class="dark-grey-text mb-5" style="color: #2c3e50;"><strong>se connecter</strong></h3>
+          </div>
+
+          <!--Body-->
+      <form action="{{url_for('login')}}" method="POST" onsubmit="return validateForm();">
+        <div class="msg">{{ mesage }}</div>
+          <div class="md-form">
+            <input type="text" name="email" id="email" class="form-control" placeholder="email">
+      <span class="error" id="emailError"></span>
+      <br>
+          </div>
+          <div class="md-form">
+            <input type="password" name="password" id="password" class="form-control" placeholder="password">
+      <span class="error" id="passwordError"></span>
+      <br>
+          </div>
+
+          <div class="text-center mb-3">
+            <button style="background-image: linear-gradient(#A7D7C5,#A7D7C5);" type="submit" name="envoyer" value="envoyer" class="btn blue-gradient btn-block btn-rounded z-depth-1a">se connecter</button>
+          </div>
+        </div>
+
+        <!--Footer-->
+        <div class="modal-footer mx-5 pt-3 mb-1">
+          <p class="font-small grey-text d-flex justify-content-end">pas un membre? <a href="{{url_for('user')}}" class="blue-text ml-1">
+              s'inscrire</a></p>
+        </div>
+      </div>
+      <!--/Form without header-->
+
+    </div>
+    <!-- Grid column -->
+
+  </div>
+  <!-- Grid row -->
+</section>
+   </div>
+    </div>
+    
+    </div>
+</body>
+</html>
