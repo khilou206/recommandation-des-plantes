@@ -1,0 +1,141 @@
+/* Service.css */
+.service-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1a0f 0%, #1a3c2a 100%);
+  display: flex;height: max-content;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.main-card {
+  background: rgba(255, 255, 255, 0.03);height: max-content;
+  backdrop-filter: blur(15px);margin-top: 65px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 40px;
+  width: 80%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+  color: #22c55e;
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: #a0aec0;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.input-group input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 15px;
+  color: white;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.05);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+}
+
+.submit-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.predict-btn {
+  background: #22c55e;
+  color: #05130b;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.predict-btn:hover:not(:disabled) {
+  background: #2ced7e;
+  transform: translateY(-2px);
+}
+
+.predict-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Prediction Result Card */
+.result-card {
+  margin-top: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  animation: fadeIn 0.6s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.result-image {
+  width: 60%;border-radius: 12px;margin: 10px;
+  height:300px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.result-info h3 {
+  color: #22c55e;
+  margin: 20px 0 5px 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.result-info p {
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
